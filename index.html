@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludick Nel | Cybersecurity Professional</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Share+Tech+Mono&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fira Code', monospace;
+            background: #020305;
+            color: #c9d1d9;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 50%,
+                rgba(255, 140, 0, 0.02) 51%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+            z-index: 1000;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        .terminal-header {
+            background: #161b22;
+            border-bottom: 2px solid #ff8c00;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(255, 140, 0, 0.3);
+        }
+        
+        .terminal-header h1 {
+            font-size: 1.8rem;
+            color: #ff8c00;
+            text-shadow: 0 0 10px #ff8c00;
+        }
+        
+        .terminal-header p {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .prompt {
+            color: #ffa500;
+            margin-right: 0.5rem;
+        }
+        
+        .section {
+            background: rgba(22, 27, 34, 0.6);
+            border: 1px solid #ff8c00;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.2);
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #ffa500;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ff8c00;
+            padding-bottom: 0.5rem;
+            text-shadow: 0 0 8px #ffa500;
+        }
+        
+        .section-title::before {
+            content: '> ';
+            color: #ff8c00;
+        }
+        
+        .command-line {
+            background: #0d1117;
+            padding: 0.75rem 1rem;
+            border-left: 3px solid #ff8c00;
+            margin: 1rem 0;
+            font-family: 'Share Tech Mono', monospace;
+            color: #8b949e;
+        }
+        
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .skill-category {
+            background: rgba(255, 140, 0, 0.05);
+            border: 1px solid #ff8c00;
+            padding: 1rem;
+            border-radius: 4px;
+        }
+        
+        .skill-category h4 {
+            color: #ffa500;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+            font-size: 0.85rem;
+            color: #c9d1d9;
+        }
+        
+        .skill-category li::before {
+            content: '[ ✓ ] ';
+            color: #ff8c00;
+        }
+        
+        .experience-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 140, 0, 0.03);
+            border-left: 4px solid #ff8c00;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-title {
+            color: #ffa500;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .experience-date {
+            color: #ff8c00;
+            font-size: 0.85rem;
+        }
+        
+        .experience-company {
+            color: #ff6b35;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-item ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+        
+        .experience-item li {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+        }
+        
+        .experience-item li::before {
+            content: '→ ';
+            color: #ff8c00;
+            margin-right: 0.5rem;
+        }
+        
+        .homelab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .homelab-card {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.05), rgba(255, 165, 0, 0.02));
+            border: 1px solid #ff8c00;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .homelab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.3);
+            border-color: #ffa500;
+        }
+        
+        .homelab-card h4 {
+            color: #ffa500;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .homelab-card ul {
+            list-style: none;
+            font-size: 0.85rem;
+            color: #c9d1d9;
+        }
+        
+        .homelab-card li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .homelab-card li::before {
+            content: '▸';
+            color: #ff8c00;
+            position: absolute;
+            left: 0;
+        }
+        
+        .cert-badge {
+            display: inline-block;
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid #ff8c00;
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #c9d1d9;
+            transition: all 0.3s;
+        }
+        
+        .cert-badge:hover {
+            background: rgba(255, 140, 0, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .achievement {
+            background: rgba(255, 165, 0, 0.05);
+            border-left: 3px solid #ffa500;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+        }
+        
+        .achievement::before {
+            content: '★ ';
+            color: #ffa500;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-box {
+            background: rgba(255, 140, 0, 0.08);
+            border: 1px solid #ff8c00;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            color: #ffa500;
+            font-weight: 700;
+            text-shadow: 0 0 10px #ffa500;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #ff8c00;
+            margin-top: 0.5rem;
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .contact-link {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid #ff8c00;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            color: #ff8c00;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .contact-link:hover {
+            background: rgba(255, 140, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+        }
+        
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid #ff8c00;
+            white-space: nowrap;
+            animation: typing 3s steps(40) 1s, blink 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .terminal-header {
+                padding: 1rem;
+            }
+            
+            .terminal-header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="terminal-header">
+        <h1>$ whoami</h1>
+        <p>ludick@security:~$ cat /home/ludick/cv.txt</p>
+    </div>
+    
+    <div class="container">
+        <!-- Summary Section -->
+        <div class="section">
+            <h2 class="section-title">SYSTEM_INFO</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> cat profile.txt
+            </div>
+            <p style="margin: 1rem 0; font-size: 0.95rem; color: #c9d1d9;">
+                IT professional with 7+ years of experience spanning systems administration, help desk operations, and specialized cybersecurity. Currently serving as Security Administrator at a Financial Services Company with 3+ years focused on enterprise security operations. Proven expertise in SIEM administration (Log360), privileged access management (PAM360, Osirium), threat detection (Darktrace), and vulnerability assessment (Nessus, Pentera).
+            </p>
+            <p style="margin: 1rem 0; font-size: 0.95rem; color: #c9d1d9;">
+                Passionate homelab builder with extensive experience in virtualization (Proxmox), network security, and security tool deployment. Background includes hands-on systems administration, network infrastructure management, and VoIP deployment. Unique foundation in 3D animation brings exceptional attention to detail and creative problem-solving to cybersecurity challenges.
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Years IT Experience</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">Years Security Focused</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">TOP 3%</div>
+                    <div class="stat-label">TryHackMe Rank</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Patch Compliance</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section">
+            <h2 class="section-title">SKILL_SET</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> ls -la /skills/
+            </div>
+            
+            <div class="skill-grid">
+                <div class="skill-category">
+                    <h4>Security Operations</h4>
+                    <ul>
+                        <li>Threat Detection & Analysis</li>
+                        <li>Incident Response</li>
+                        <li>SIEM Management</li>
+                        <li>Log Analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Offensive Security</h4>
+                    <ul>
+                        <li>Penetration Testing</li>
+                        <li>Vulnerability Assessment</li>
+                        <li>Social Engineering</li>
+                        <li>Red Team Operations</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Defensive Security</h4>
+                    <ul>
+                        <li>Network Security</li>
+                        <li>Endpoint Protection</li>
+                        <li>IDS/IPS Management</li>
+                        <li>Security Hardening</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Programming & Scripting</h4>
+                    <ul>
+                        <li>Python</li>
+                        <li>Bash</li>
+                        <li>PowerShell</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Operating Systems</h4>
+                    <ul>
+                        <li>Linux (Debian, Ubuntu, Kali)</li>
+                        <li>Windows Server</li>
+                        <li>Proxmox VE</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Security Tools</h4>
+                    <ul>
+                        <li>Metasploit | Burp Suite</li>
+                        <li>Wireshark | Nmap</li>
+                        <li>Nessus | OpenVAS</li>
+                        <li>Wazuh | Splunk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <div class="section">
+            <h2 class="section-title">WORK_HISTORY</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> cat /var/log/experience.log
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Security Administrator</div>
+                        <div class="experience-company">Financial Services Company | Remote</div>
+                    </div>
+                    <div class="experience-date">[July 2022 – Present]</div>
+                </div>
+                <ul>
+                    <li>Administer SIEM platform (Log360) for centralized security monitoring and threat detection</li>
+                    <li>Manage privileged access management systems (PAM360, Osirium) for critical credentials</li>
+                    <li>Deploy and maintain endpoint protection using Microsoft 365 Defender and Darktrace AI</li>
+                    <li>Conduct vulnerability assessments using Nessus and Pentera automated penetration testing</li>
+                    <li>Oversee mobile device management (Scale Fusion MDM) for corporate endpoint security</li>
+                    <li>Manage Active Directory and Azure AD for secure identity and access management</li>
+                    <li>Lead security awareness training and conduct monthly phishing simulations</li>
+                    <li>Improved patch deployment score from 60% to 95% through automation</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Interior Visualizer & IT Support Technician</div>
+                        <div class="experience-company">Crontech Consulting | Langebaan, Western Cape</div>
+                    </div>
+                    <div class="experience-date">[Oct 2017 – June 2022]</div>
+                </div>
+                <ul>
+                    <li>Produced high-quality 3D architectural visualizations and renderings for client projects</li>
+                    <li>Built and configured custom workstations optimized for 3D rendering and business operations</li>
+                    <li>Deployed and managed VoIP phone system for business communications</li>
+                    <li>Administered network infrastructure including printer management and connectivity</li>
+                    <li>Provided help desk support for hardware, software, and network troubleshooting</li>
+                    <li>Maintained system security through software monitoring and threat prevention</li>
+                    <li>Ensured business continuity through proactive maintenance and rapid issue resolution</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Homelab Section -->
+        <div class="section">
+            <h2 class="section-title">HOMELAB_ENVIRONMENT</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> docker ps && virsh list --all
+            </div>
+            
+            <div class="homelab-grid">
+                <div class="homelab-card">
+                    <h4>🖥️ Infrastructure</h4>
+                    <ul>
+                        <li>Proxmox VE Hypervisor</li>
+                        <li>NAS Backup System</li>
+                        <li>VM Disaster Recovery</li>
+                        <li>Network Segmentation</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>🔒 Security Monitoring</h4>
+                    <ul>
+                        <li>Wazuh SIEM Deployment</li>
+                        <li>Log Aggregation</li>
+                        <li>Threat Detection</li>
+                        <li>Real-time Alerting</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>🛡️ Network Security</h4>
+                    <ul>
+                        <li>pfSense Firewall</li>
+                        <li>VLAN Configuration</li>
+                        <li>Traffic Analysis</li>
+                        <li>VPN Gateway</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>🔍 Vulnerability Management</h4>
+                    <ul>
+                        <li>OpenVAS Scanner</li>
+                        <li>Continuous Assessment</li>
+                        <li>Compliance Scanning</li>
+                        <li>Remediation Tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>⚔️ Penetration Testing</h4>
+                    <ul>
+                        <li>Kali Linux VM</li>
+                        <li>Metasploit Framework</li>
+                        <li>Custom Exploit Dev</li>
+                        <li>CTF Practice Environment</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>🕵️ OSINT & Recon</h4>
+                    <ul>
+                        <li>Spiderfoot Integration</li>
+                        <li>Information Gathering</li>
+                        <li>Threat Intelligence</li>
+                        <li>Domain Enumeration</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>🪟 Active Directory Lab</h4>
+                    <ul>
+                        <li>Windows Server Domain</li>
+                        <li>AD Security Testing</li>
+                        <li>Privilege Escalation</li>
+                        <li>GPO Hardening</li>
+                    </ul>
+                </div>
+                
+                <div class="homelab-card">
+                    <h4>🌐 Web App Security</h4>
+                    <ul>
+                        <li>OWASP Top 10 Testing</li>
+                        <li>Vulnerable App Deployment</li>
+                        <li>Injection Testing</li>
+                        <li>Auth Bypass Practice</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications Section -->
+        <div class="section">
+            <h2 class="section-title">CERTIFICATIONS</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> ls /certifications/*.cert
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <span class="cert-badge">Jr Penetration Tester (In Progress)</span>
+                <span class="cert-badge">Linux for Hackers Fundamentals</span>
+                <span class="cert-badge">CISCO Intro to Cyber Security</span>
+                <span class="cert-badge">Certified Ethical Hacker (CEH)</span>
+                <span class="cert-badge">CompTIA Security+</span>
+                <span class="cert-badge">Python Bootcamp</span>
+                <span class="cert-badge">Ethical Hacking Bootcamp</span>
+                <span class="cert-badge">Linux Fundamentals - HTB</span>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="section">
+            <h2 class="section-title">ACHIEVEMENTS</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> grep "SUCCESS" /var/log/achievements.log
+            </div>
+            
+            <div class="achievement">
+                Top 4% ranking on TryHackMe platform
+            </div>
+            <div class="achievement">
+                Improved critical security patch deployment from 60% to 95%
+            </div>
+            <div class="achievement">
+                Enhanced organizational security posture by 30%
+            </div>
+            <div class="achievement">
+                South African National Champion - Archery (2011, 2012, 2013)
+            </div>
+            <div class="achievement">
+                SA Indoor Record Holder - Recurve Junior Men (2011)
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section">
+            <h2 class="section-title">CONTACT_INFO</h2>
+            <div class="command-line">
+                <span class="prompt">root@ludick:~#</span> cat /etc/contact/info.conf
+            </div>
+            
+            <div class="contact-links">
+                <a href="https://lnsentinel.com" class="contact-link" target="_blank">🌐 Portfolio</a>
+                <a href="https://linkedin.com/in/ludicknel" class="contact-link" target="_blank">💼 LinkedIn</a>
+                <a href="https://github.com/leadhand" class="contact-link" target="_blank">💻 GitHub</a>
+                <a href="https://www.artstation.com/ludicknel11" class="contact-link" target="_blank">🎨 ArtStation</a>
+                <a href="https://youtu.be/mlgW0Rx_OsQ" class="contact-link" target="_blank">🎬 3D Showreel</a>
+            </div>
+            
+            <div style="margin-top: 2rem; font-size: 0.9rem; color: #c9d1d9;">
+                <p><span style="color: #ffa500;">📍 Location:</span> South Africa</p>
+                <p><span style="color: #ffa500;">💼 Availability:</span> Full-time, Remote</p>
+                <p><span style="color: #ffa500;">🗣️ Languages:</span> English, Afrikaans</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; padding: 2rem; color: #8b949e; font-size: 0.85rem;">
+            <p>$ logout</p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">Connection to ludick@cybersec closed.</p>
+        </div>
+    </div>
+</body>
+</html>
