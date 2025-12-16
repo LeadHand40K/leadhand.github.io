@@ -15,7 +15,7 @@
         
         body {
             font-family: 'Fira Code', monospace;
-            background: #020305;
+            background: #0f1419;
             color: #c9d1d9;
             line-height: 1.6;
             overflow-x: hidden;
@@ -56,6 +56,11 @@
         .terminal-header h1 {
             font-size: 1.8rem;
             color: #ff8c00;
+            text-shadow: none;
+            transition: text-shadow 0.3s;
+        }
+        
+        .terminal-header h1:hover {
             text-shadow: 0 0 10px #ff8c00;
         }
         
@@ -97,6 +102,11 @@
             margin-bottom: 1.5rem;
             border-bottom: 2px solid #ff8c00;
             padding-bottom: 0.5rem;
+            text-shadow: none;
+            transition: text-shadow 0.3s;
+        }
+        
+        .section-title:hover {
             text-shadow: 0 0 8px #ffa500;
         }
         
@@ -290,6 +300,11 @@
             font-size: 2rem;
             color: #ffa500;
             font-weight: 700;
+            text-shadow: none;
+            transition: text-shadow 0.3s;
+        }
+        
+        .stat-box:hover .stat-number {
             text-shadow: 0 0 10px #ffa500;
         }
         
@@ -378,7 +393,7 @@
                 <span class="prompt">root@ludick:~#</span> cat profile.txt
             </div>
             <p style="margin: 1rem 0; font-size: 0.95rem; color: #c9d1d9;">
-                IT professional with 7+ years of experience spanning systems administration, help desk operations, and specialized cybersecurity. Currently serving as Security Administrator at a Financial Services Company with 3+ years focused on enterprise security operations. Proven expertise in SIEM administration (Log360), privileged access management (PAM360, Osirium), threat detection (Darktrace), and vulnerability assessment (Nessus, Pentera).
+                IT professional with 7+ years of experience spanning systems administration, help desk operations, and specialized cybersecurity. Currently serving as Security Administrator at  Financial Services Company with 3+ years focused on enterprise security operations. Proven expertise in SIEM administration (Log360), privileged access management (PAM360, Osirium), threat detection (Darktrace), and vulnerability assessment (Nessus, Pentera).
             </p>
             <p style="margin: 1rem 0; font-size: 0.95rem; color: #c9d1d9;">
                 Passionate homelab builder with extensive experience in virtualization (Proxmox), network security, and security tool deployment. Background includes hands-on systems administration, network infrastructure management, and VoIP deployment. Unique foundation in 3D animation brings exceptional attention to detail and creative problem-solving to cybersecurity challenges.
@@ -394,7 +409,7 @@
                     <div class="stat-label">Years Security Focused</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-number">TOP 3%</div>
+                    <div class="stat-number">TOP 4%</div>
                     <div class="stat-label">TryHackMe Rank</div>
                 </div>
                 <div class="stat-box">
